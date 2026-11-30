@@ -56,7 +56,6 @@ Dim Shared totalRawTOAdj&, totalPlayers&
 
 On Error GoTo Errhandler
 
-
 '----------------------------------------
 '          READ IN ALL DATA
 '----------------------------------------
@@ -1480,7 +1479,6 @@ Sub PROHOOP ()
         impactTeam = gameLoc
     End If
 
-
     250 '
     'Jump Ball!
     Select Case quarter
@@ -1821,7 +1819,6 @@ Sub PROHOOP ()
 
     plyrStealRate = Int(gameRatings!(D, lineupIdx(D, P9), 5) / 10)
 
-
     ' Determine foul likelihood based on defense
     If defPress = 0 Then
 
@@ -1878,7 +1875,6 @@ Sub PROHOOP ()
         stealChance = 40 + teamAdj(P, 0) + plyrStealRate
 
     End If
-
 
     ' stealMultiplier: scales stealChance to match era-specific steal rates
     ' Formula: multiplier = target_steals / baseline_steals (7.5)
@@ -1960,7 +1956,6 @@ Sub PROHOOP ()
         End Select
 
     End If
-
 
     ' *** Determine Shot Outcome ***
     'No shot clock = reduced fouls / possession
@@ -2134,9 +2129,8 @@ Sub PROHOOP ()
     End Select
 
 
-    ' ***BAD SHOT ***
-
     437 '
+    ' ***BAD SHOT ***
     threePtRange = 0
 
     assistShotBoost = 0
@@ -3552,9 +3546,8 @@ Sub PROHOOP ()
 
     '----- NOODLE -----
 
-    ' *** PERSONAL FOULS ***
-
     566 '
+    ' *** PERSONAL FOULS ***
     'Check if in BONUS
     If isTeamInBonus%(D) = 1 Then
 
@@ -3661,9 +3654,8 @@ Sub PROHOOP ()
 
     '----- NOODLE -----
 
-    ' *** FREE THROWS IN BONUS / 2 FREE THROWS ***
-
     591 '
+    ' *** FREE THROWS IN BONUS / 2 FREE THROWS ***
     If freeThrowVal = 0 Or (freeThrowVal = 1 And foulOnShot = 0 And isTeamInBonus%(D) = 0) Then
         'Modern rules, or "To Make" rules, NOT shooting foul, team not in bonus
         Call FreeThrows(2, missedLast)
@@ -3728,9 +3720,8 @@ Sub PROHOOP ()
 
     '----- NOODLE -----
 
-    ' ***** CHECK FOR REBOUNDS *****
-
     650 '
+    ' ***** CHECK FOR REBOUNDS *****
     A6 = 1
     playChoice = 0
     assistShotBoost = 0
@@ -3832,7 +3823,6 @@ Sub PROHOOP ()
         deadballAdj = 0
 
     End If
-
 
     Select Case resultRoll
 
@@ -4167,9 +4157,8 @@ Sub PROHOOP ()
 
     '----- NOODLE -----
 
-    ' *** OFFENSIVE REBOUND ***
-
     760 '
+    ' *** OFFENSIVE REBOUND ***
     'Earlier we reset the shot clock to 24
     'Starting in 2018, this was changed to
     'be only 14 seconds
@@ -4258,9 +4247,8 @@ Sub PROHOOP ()
 
     '----- NOODLE -----
 
-    ' *** DEFENSIVE REBOUND ***
-
     800 '
+    ' *** DEFENSIVE REBOUND ***
     If (autoPlay = 0 Or pbpDelay! > 0) Then
 
         If pbpOpt = 1 Then
@@ -5234,7 +5222,6 @@ Sub DISABLEPLAYERS (teamIdx)
 
                 End Select
 
-
             End If
 
         Loop Until UCase$(I$) = "Z"
@@ -5326,7 +5313,6 @@ Sub PBP (teamIdx)
     End If
 
 End Sub
-
 
 
 '----------------------------------------
@@ -5698,7 +5684,6 @@ Sub MAKEPBP (pbpType)
 
                             End Select
 
-
                             If checkForDunk = 1 Then
 
                                 Call Rolld100(RN1)
@@ -5720,7 +5705,6 @@ Sub MAKEPBP (pbpType)
                                 End If
 
                             End If
-
 
                         End If
 
@@ -6164,9 +6148,8 @@ Sub MAKEPBP (pbpType)
                                 Else
                                     pbpString$ = pbpString$ + "CLAWS HIS WAY UP"
                                 End If
-
-
-                            Case 11: pbpString$ = pbpString$ + "SHOOTS IN TRAFFIC"
+                            Case 11: 
+								pbpString$ = pbpString$ + "SHOOTS IN TRAFFIC"
 
                         End Select
 
@@ -8343,7 +8326,6 @@ Sub DEADBALLOPTIONS (userTakeTO)
 
         End If
 
-
     Loop Until I$ = Chr$(13) Or userTakeTO = 1 Or IsOffensePC
 
 End Sub
@@ -8965,7 +8947,6 @@ Sub SCOREBOARD ()
 End Sub
 
 
-
 '----------------------------------------
 '          ScoreUpdate Subroutine
 '----------------------------------------
@@ -9243,8 +9224,6 @@ Sub ColorChange ()
             teamRat_GAME(1, 34) = 7
         End If
     End If
-
-
 
 End Sub
 
@@ -9603,7 +9582,6 @@ Sub SETUPRATINGS (teamStyle)
         teamRat_GAME(I, 22) = teamRat_GAME(I, 22) * FTF!
         'Opp FTA
         teamRat_GAME(I, 21) = teamRat_GAME(I, 21) * FTF!
-
 
         ' *** Per Foul Rat ***
         'should we simply update perFoulAdj() for other league years?
@@ -10099,14 +10077,11 @@ Sub SETUPRATINGS (teamStyle)
 
         End If
     Else
-
         'No Shot Clock
         eraShootRate = 84
         eraPaceAvg = 83
         'staminaScale = 1.02
-
     End If
-
 
     For I = 0 To 1
 
@@ -10599,7 +10574,6 @@ Function GoodShotChance%
     Else
         GoodShotChance% = 0
     End If
-
 
 End Function
 
