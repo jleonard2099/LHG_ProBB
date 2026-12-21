@@ -324,8 +324,8 @@ Sub NewSchedule (scheduleFile$)
                     scheduleYN$(targetGame%, X) = scheduleYN$(targetGame% - 1, X)
                 Next
 
-                DT$ = "10-22-25"
-                TM$ = "07:30P"
+                DT$ = "10-20-26"
+                TM$ = "03:00P"
                 Call NewGame(V$, H$, YN$, DT$, TM$, NTMS, targetGame%)
 
             Case "E"
@@ -1406,8 +1406,8 @@ Sub ChangeGlobalSettings ()
     quarterOpt = scheduleNG%(1, 20)
     maxTOs = scheduleNG%(1, 21)
 
-    DT$ = "10-22-25"
-    TM$ = "07:30P"
+	DT$ = "10-20-26"
+	TM$ = "03:00P"
 
     Do
 
